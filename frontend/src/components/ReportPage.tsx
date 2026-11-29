@@ -16,13 +16,40 @@ const ReportPage: React.FC = () => {
       setLoading(true);
       setError(null);
 
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/reports`, {
+      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+      
+      const response = await fetch(`${apiUrl}/reports`, {
         headers: {
           'Authorization': `Bearer ${keycloak.token}`
         }
       });
 
-      
+      if (!response.ok) {
+        throw new Error(`Ошибка сервера: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      if (data.reports && data.reports.length > 0) {
+        // Формируем CSV файл
+        let csvContent = "data:text/csv;charset=utf-8,\uFEFF"; // \uFEFF нужен для корректной кодировки в Excel
+        csvContent += "Date,Total Minutes,Average Response (ms)\n";
+        
+        data.reports.forEach((row: any) => {
+          csvContent += `${row.date},${row.total_minutes},${row.average_response_ms}\n`;
+        });
+
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", `report_${data.user_id}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } else {
+        setError('Отчетов не найдено. Возможно, ETL-процесс еще не отработал.');
+      }
+
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
     } finally {

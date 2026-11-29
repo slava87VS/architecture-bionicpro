@@ -1,0 +1,15 @@
+[2026-11-29T18:38:22.999+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: bionicpro_reports_etl.load_data_to_olap manual__2026-11-29T18:38:13.784059+00:00 [queued]>
+[2026-11-29T18:38:23.010+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: bionicpro_reports_etl.load_data_to_olap manual__2026-11-29T18:38:13.784059+00:00 [queued]>
+[2026-11-29T18:38:23.013+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2026-11-29T18:38:23.033+0000] {taskinstance.py:2191} INFO - Executing <Task(SimpleHttpOperator): load_data_to_olap> on 2026-11-29 18:38:13.784059+00:00
+[2026-11-29T18:38:23.045+0000] {standard_task_runner.py:60} INFO - Started process 194 to run task
+[2026-11-29T18:38:23.051+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'bionicpro_reports_etl', 'load_data_to_olap', 'manual__2026-11-29T18:38:13.784059+00:00', '--job-id', '13', '--raw', '--subdir', 'DAGS_FOLDER/reports_etl.py', '--cfg-path', '/tmp/tmpfxg000l7']
+[2026-11-29T18:38:23.055+0000] {standard_task_runner.py:88} INFO - Job 13: Subtask load_data_to_olap
+[2026-11-29T18:38:23.115+0000] {task_command.py:423} INFO - Running <TaskInstance: bionicpro_reports_etl.load_data_to_olap manual__2026-11-29T18:38:13.784059+00:00 [running]> on host 32698a7e00b7
+[2026-11-29T18:38:23.397+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='bionicpro' AIRFLOW_CTX_DAG_ID='bionicpro_reports_etl' AIRFLOW_CTX_TASK_ID='load_data_to_olap' AIRFLOW_CTX_EXECUTION_DATE='2026-11-29T18:38:13.784059+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-11-29T18:38:13.784059+00:00'
+[2026-11-29T18:38:23.400+0000] {http.py:169} INFO - Calling HTTP method
+[2026-11-29T18:38:23.407+0000] {base.py:83} INFO - Using connection ID 'clickhouse_http' for task execution.
+[2026-11-29T18:38:23.476+0000] {base.py:83} INFO - Using connection ID 'clickhouse_http' for task execution.
+[2026-11-29T18:38:23.590+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=bionicpro_reports_etl, task_id=load_data_to_olap, execution_date=20261129T183813, start_date=20261129T183823, end_date=20261129T183823
+[2026-11-29T18:38:23.669+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-11-29T18:38:23.690+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

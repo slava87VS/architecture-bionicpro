@@ -1,0 +1,53 @@
+[2026-11-29T18:21:08.147+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: bionicpro_reports_etl.create_olap_table manual__2026-11-29T18:21:03.751191+00:00 [queued]>
+[2026-11-29T18:21:08.157+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: bionicpro_reports_etl.create_olap_table manual__2026-11-29T18:21:03.751191+00:00 [queued]>
+[2026-11-29T18:21:08.162+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2026-11-29T18:21:08.187+0000] {taskinstance.py:2191} INFO - Executing <Task(SimpleHttpOperator): create_olap_table> on 2026-11-29 18:21:03.751191+00:00
+[2026-11-29T18:21:08.200+0000] {standard_task_runner.py:60} INFO - Started process 107 to run task
+[2026-11-29T18:21:08.212+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'bionicpro_reports_etl', 'create_olap_table', 'manual__2026-11-29T18:21:03.751191+00:00', '--job-id', '4', '--raw', '--subdir', 'DAGS_FOLDER/reports_etl.py', '--cfg-path', '/tmp/tmph8763q1f']
+[2026-11-29T18:21:08.218+0000] {standard_task_runner.py:88} INFO - Job 4: Subtask create_olap_table
+[2026-11-29T18:21:08.301+0000] {task_command.py:423} INFO - Running <TaskInstance: bionicpro_reports_etl.create_olap_table manual__2026-11-29T18:21:03.751191+00:00 [running]> on host 32698a7e00b7
+[2026-11-29T18:21:08.840+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='bionicpro' AIRFLOW_CTX_DAG_ID='bionicpro_reports_etl' AIRFLOW_CTX_TASK_ID='create_olap_table' AIRFLOW_CTX_EXECUTION_DATE='2026-11-29T18:21:03.751191+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-11-29T18:21:03.751191+00:00'
+[2026-11-29T18:21:08.844+0000] {http.py:169} INFO - Calling HTTP method
+[2026-11-29T18:21:08.857+0000] {base.py:83} INFO - Using connection ID 'clickhouse_http' for task execution.
+[2026-11-29T18:21:08.972+0000] {base.py:83} INFO - Using connection ID 'clickhouse_http' for task execution.
+[2026-11-29T18:21:08.989+0000] {http.py:178} ERROR - HTTP error: Unauthorized
+[2026-11-29T18:21:08.991+0000] {http.py:179} ERROR - Code: 194. DB::Exception: default: Authentication failed: password is incorrect, or there is no user with such name
+
+If you use ClickHouse Cloud, the password can be reset at https://clickhouse.cloud/
+on the settings page for the corresponding service.
+
+If you have installed ClickHouse and forgot password you can reset it in the configuration file.
+The password for default user is typically located at /etc/clickhouse-server/users.d/default-password.xml
+and deleting this file will reset the password.
+See also /etc/clickhouse-server/users.xml on the server where ClickHouse is installed.
+
+. (REQUIRED_PASSWORD)
+
+[2026-11-29T18:21:09.006+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/providers/http/hooks/http.py", line 176, in check_response
+    response.raise_for_status()
+  File "/home/airflow/.local/lib/python3.8/site-packages/requests/models.py", line 1021, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: http://clickhouse:8123/?query=CREATE%20TABLE%20IF%20NOT%20EXISTS%20reports_db.prothetic_reports%20(user_id%20String,%20date%20Date,%20total_minutes%20UInt32,%20average_response_ms%20Float32)%20ENGINE%20=%20MergeTree()%20ORDER%20BY%20(user_id,%20date)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/providers/http/operators/http.py", line 166, in execute
+    return self.execute_sync(context=context)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/providers/http/operators/http.py", line 170, in execute_sync
+    response = self.hook.run(self.endpoint, self.data, self.headers, self.extra_options)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/providers/http/hooks/http.py", line 166, in run
+    return self.run_and_check(session, prepped_request, extra_options)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/providers/http/hooks/http.py", line 217, in run_and_check
+    self.check_response(response)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/providers/http/hooks/http.py", line 180, in check_response
+    raise AirflowException(str(response.status_code) + ":" + response.reason)
+airflow.exceptions.AirflowException: 401:Unauthorized
+[2026-11-29T18:21:09.036+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=bionicpro_reports_etl, task_id=create_olap_table, execution_date=20261129T182103, start_date=20261129T182108, end_date=20261129T182109
+[2026-11-29T18:21:09.088+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 4 for task create_olap_table (401:Unauthorized; 107)
+[2026-11-29T18:21:09.111+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-11-29T18:21:09.216+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
